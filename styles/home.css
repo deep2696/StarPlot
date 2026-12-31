@@ -1,0 +1,48 @@
+#home-screen {
+  position:fixed; inset:0; z-index:3; display:flex; overflow:auto; background:#10162f;
+  padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(8vh,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+}
+#home-sky { position:fixed; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none }
+#home-screen .home-stage { margin:auto; display:flex; align-items:center; justify-content:center; gap:clamp(26px,5vw,80px); width:min(100%,880px) }
+#home-screen .home-menu { flex:none; width:min(100%,300px); text-align:center }
+#home-screen h1 {
+  display:flex; align-items:center; justify-content:center; gap:.1em;
+  font:900 clamp(52px,7.2vw,66px)/1.08 "Segoe UI Variable Display","Segoe UI",sans-serif; letter-spacing:-.055em;
+}
+#home-screen h1 span { transform:skew(-8deg); text-shadow:0 4px #6357ae,0 8px 25px #080e36 }
+#home-screen h1 svg { flex:none; width:1.1em; height:1em; filter:drop-shadow(0 3px 9px #ad73ff42) }
+#home-screen .home-copy { margin:12px 0 23px; font-size:15px; color:#d7defa; text-wrap:balance }
+#home-screen nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 10px }
+#home-play,#home-endless { grid-column:1/-1; margin-bottom:6px; height:48px; font-size:17px; border-radius:13px }
+#home-endless {
+  background:linear-gradient(115deg,#6148c9,#435ac1 58%,#305caa); color:white; font-size:16px;
+  box-shadow:0 4px 0 #312978,0 8px 20px #675aff24,inset 0 1.5px #a5a2ff;
+}
+#home-endless svg { width:27px; height:22px; color:#93fff0; stroke-width:2.3 }
+#home-endless:active { box-shadow:0 1px 0 #312978 }
+#home-endless:not(:disabled):hover { color:white }
+#home-screen nav button:not(.primary) { height:44px; font-size:14px; padding:0 5px; color:#e2e7ff }
+#home-screen nav button:not(.primary) svg { width:18px; height:18px; color:var(--lav) }
+#home-progress { border-top:1px solid #9ca8ff40; padding-top:14px; margin-top:5px; color:#c5cfef; font-size:13px; font-variant-numeric:tabular-nums }
+#home-screen .home-art { width:min(52%,70vh); min-width:0 }
+.home-grid-mask { mask-image:radial-gradient(ellipse,#000 40%,transparent 72%) }
+@media(max-width:630px), (orientation:portrait) {
+  #home-screen .home-stage { flex-direction:column-reverse; gap:8px }
+  #home-screen .home-art { width:min(89%,36vh,340px) }
+  #home-screen h1 { font-size:clamp(42px,15vw,62px) }
+}
+@media(max-height:480px), (max-height:650px) and (max-width:650px) {
+  #home-screen { padding-block:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom)) }
+  #home-screen h1 { font-size:44px }
+  #home-screen .home-copy { margin:7px 0 13px; font-size:14px }
+  #home-screen nav { row-gap:5px }
+  #home-progress { margin:0; padding-top:7px }
+}
+@media(max-height:520px) and (max-width:630px) {
+  #home-screen .home-art { display:none }
+}
+@media(max-height:375px) {
+  #home-screen .home-copy { display:none }
+  #home-screen nav { margin-top:9px }
+  #home-play,#home-endless { height:42px }
+}

@@ -1,0 +1,103 @@
+.eq-heading { margin:16px 0 9px; position:sticky; top:0; z-index:1; background:#141c37 }
+.eq-heading h2 { font-size:15px; font-weight:700; letter-spacing:-.2px }
+#math { color:#c2b8ff; font-size:12px }
+#math svg { width:14px; height:14px }
+#math[aria-expanded=true] svg { transform:rotate(180deg) }
+#expressions { display:grid; grid-template-columns:minmax(0,1fr); gap:8px }
+.equation {
+  --color:var(--mint); border:1px solid #3a4569; border-radius:11px; background:#0c142c;
+  box-shadow:0 2px 3px #070b1c33; overflow:hidden; scroll-margin:38px 0 5px;
+}
+.equation.active {
+  border-color:color-mix(in srgb,var(--color) 72%,#283758);
+  background:linear-gradient(130deg,color-mix(in srgb,var(--color) 5%,#0b1329),#0b1229);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--color) 6%,transparent);
+}
+.equation.invalid { border-color:#f88096 }
+.field-row { display:flex; align-items:center; min-height:46px; gap:2px; padding:5px 4px 5px 6px }
+.visibility { color:var(--color); flex:none; width:25px; height:32px }
+.visibility::before {
+  content:""; display:block; width:9px; height:9px; border-radius:50%; background:currentColor;
+  border:1px solid currentColor; box-shadow:0 0 0 3px color-mix(in srgb,currentColor 14%,transparent);
+}
+.visibility[aria-pressed=false]::before { background:transparent; box-shadow:none }
+.field-row:has(.visibility[aria-pressed=false]) .math-input { opacity:.55 }
+.math-input { position:relative; flex:1; min-width:0; cursor:text; padding:2px 3px; align-self:center }
+.field-row textarea {
+  position:absolute; inset:0; z-index:1; width:100%; height:100%; border:0; background:none; outline:none;
+  resize:none; padding:2px 3px; font:16px/1.5 Consolas,monospace; overflow:hidden; opacity:0;
+  color:#f3f7ff; caret-color:var(--color); cursor:text; touch-action:pan-y;
+}
+.math-line {
+  min-height:25px; font:18px/1.45 "Cambria Math",Cambria,Georgia,serif;
+  white-space:pre-wrap; overflow-wrap:anywhere; font-variant-numeric:lining-nums; pointer-events:none;
+  user-select:none; color:#f4f7ff;
+}
+.math-line:empty::before { content:"Type an equation…"; color:#9ba9d1; font:400 14px/1.6 "Segoe UI",sans-serif }
+.math-line .variable { font-style:italic }
+.math-line .space { word-spacing:.09em }
+.math-group.domain { display:inline-block; max-width:100%; font-size:.93em; color:#c3cef0 }
+.math-group:not(.domain) { display:inline-block; max-width:100%; vertical-align:baseline }
+.math-line .selected { background:#525caa; color:white }
+.math-line sup,.math-line sub { font-size:.73em; line-height:0; margin-inline:.04em; font-style:normal }
+.math-line sub { vertical-align:-.22em }
+.math-line sup { vertical-align:.52em }
+.math-line sup.op-selected { box-shadow:-2px 0 var(--color) }
+.math-power,.math-name { display:inline-block; max-width:100%; vertical-align:baseline }
+.math-fraction {
+  display:inline-grid; grid-template-columns:minmax(0,auto); vertical-align:middle; align-items:center;
+  text-align:center; margin:2px .12em; max-width:calc(100% - .24em); min-width:1.1em;
+  font-size:.92em; line-height:1.18;
+}
+.math-fraction .numerator { border-bottom:1.4px solid currentColor; padding:0 .14em 2px }
+.math-fraction .numerator.op-selected { border-color:var(--color); box-shadow:0 1px var(--color) }
+.math-fraction .denominator { padding:1px .14em 0 }
+.math-caret { position:absolute; background:var(--color); width:1.5px; pointer-events:none; animation:blink 1.1s steps(1) infinite }
+@keyframes blink { 60% { opacity:0 } }
+.math-input.composing textarea { opacity:1 }
+.math-input.composing .math-line,.math-input.composing .math-caret { visibility:hidden }
+.field-row .remove { width:24px; height:27px; color:#8997bd }
+.remove svg { width:15px; height:15px }
+.limits-toggle { padding:6px 5px; font-size:11.5px; color:#aeb9df; font-weight:600; border-radius:6px }
+.limits-toggle[aria-expanded=true],.limits-toggle.applied { color:var(--color); background:#ffffff0c }
+.limits { padding:2px 13px 10px }
+.interval { display:grid; grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr); margin-top:6px; align-items:center; text-align:center; font-size:13px; color:var(--soft) }
+.interval input { min-width:0; width:100%; border:1px solid #344365; background:#192440; border-radius:6px; text-align:center; padding:5px; font:14px/1.2 Consolas,monospace }
+.limits-summary { margin:-3px 12px 9px 34px; font:12px/1.35 Consolas,monospace; color:#acb9dc; overflow-wrap:anywhere }
+.row-error { margin:0 13px 10px; color:#ff98ae; font-size:12px }
+.row-error.info { color:var(--soft) }
+.controls { margin:0 15px }
+.knob { border-top:1px solid #ffffff14; display:flex; align-items:center; gap:10px; padding:6px 0 }
+.knob label { width:16px; color:var(--color); font:italic 18px/1 Cambria,Georgia,serif; text-align:center }
+.knob input[type=range] {
+  -webkit-appearance:none; appearance:none; flex:1; min-width:35px; height:24px; margin:0; background:none;
+  cursor:pointer; border-radius:6px; padding:0; accent-color:var(--color);
+}
+.knob input[type=range]::-webkit-slider-runnable-track {
+  height:5px; background:linear-gradient(to right,var(--color) var(--fill),#354365 var(--fill)); border-radius:6px;
+}
+.knob input[type=range]::-webkit-slider-thumb {
+  appearance:none; width:16px; height:16px; margin-top:-5.5px; border:2px solid #d2fffa; border-radius:50%;
+  background:var(--color); box-shadow:0 0 0 4px color-mix(in srgb,var(--color) 12%,transparent),0 2px 5px #070b1c80;
+}
+.knob input[type=range]::-moz-range-track { height:5px; background:#354365; border-radius:6px }
+.knob input[type=range]::-moz-range-progress { height:5px; background:var(--color); border-radius:6px }
+.knob input[type=range]::-moz-range-thumb { width:14px; height:14px; border:2px solid white; border-radius:50%; background:var(--color) }
+.knob input[type=number] {
+  width:55px; height:31px; padding:2px; text-align:center; line-height:1; font:600 15px "Cascadia Mono",Consolas,monospace;
+  border:1px solid #354362; background:#1a2440; border-radius:7px; appearance:textfield; -moz-appearance:textfield;
+}
+.knob input::-webkit-inner-spin-button,.knob input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0 }
+#math-panel { margin:10px 0; padding:3px 1px; max-height:min(35vh,330px); overflow:auto; scrollbar-width:thin; scrollbar-color:#475888 transparent }
+#math-panel h3 { font-size:11px; font-weight:650; text-transform:uppercase; letter-spacing:.8px; color:var(--soft); margin:10px 0 5px }
+.keys { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px }
+.keys button {
+  height:31px; background:#202949; border:1px solid #333e62; border-radius:7px; color:#dce3fc;
+  font:500 13px/1.1 "Segoe UI",sans-serif;
+}
+#math-panel .symbols button { font:15px "Cambria Math",Cambria,serif }
+.eq-actions { display:flex; gap:4px; align-items:center; margin-top:8px }
+#add { flex:1; justify-content:flex-start; padding:0 7px; height:35px; color:#c8d1ee; font-size:13px; font-weight:600 }
+#add svg { width:16px; height:16px; stroke-width:2.2 }
+.eq-actions .icon-btn { width:32px; height:36px }
+.eq-actions .icon-btn svg { width:18px; height:18px }

@@ -1,0 +1,59 @@
+dialog {
+  width:min(462px,calc(100% - 32px)); max-width:100%; max-height:calc(100dvh - 44px); overflow:auto; color:var(--ink);
+  padding:28px; border:1px solid #424b78; border-radius:24px; background:linear-gradient(145deg,#1d2649,#111930 85%);
+  box-shadow:0 24px 110px #05071b9e;
+}
+dialog::backdrop { background:#030719a8; backdrop-filter:blur(5px) }
+dialog[open] { animation:appear .18s ease-out }
+@keyframes appear { from { transform:translateY(10px) scale(.98); opacity:0 } }
+dialog.wide { width:min(658px,calc(100% - 32px)) }
+dialog h2 { letter-spacing:-.6px; font-size:26px; line-height:1.2; font-weight:780; padding-right:24px }
+dialog h3 { font-size:15px; margin-top:17px; font-weight:700 }
+dialog p { color:#bbc7e6; font-size:15px; line-height:1.55; margin-top:9px }
+dialog .close { position:absolute; top:18px; right:18px; z-index:1 }
+.modal-actions { display:flex; gap:12px; align-items:center; margin-top:23px }
+.modal-actions button { flex:1; height:46px; border-radius:12px; font-size:15px; padding:0 10px }
+.modal-actions svg { width:18px; height:18px }
+.eyebrow { font-size:11.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#beb2ff; margin-bottom:9px }
+.level-grid { display:grid; gap:6px; margin-block:20px 14px; grid-template-columns:repeat(10,minmax(0,1fr)) }
+.level-grid button,.density button {
+  border:1px solid #3c486d; height:42px; background:#222c50; color:#dae0ff; font-size:15px; position:relative;
+}
+.level-grid button.cleared { color:#80f0d2; background:#133c46; border-color:#28605e }
+.level-grid button.cleared::after { content:""; width:5px; height:5px; background:var(--mint); border-radius:50%; position:absolute; top:5px; right:5px }
+.level-grid button.current,.density button.current { background:#544cb5; border-color:#b0a6ff; color:white }
+.level-grid button.locked { gap:4px; opacity:1; background:#151d38; border-color:#303859; color:#9da9ca }
+.level-grid button.locked::after {
+  content:""; flex:none; width:10px; height:12px; background:currentColor;
+  clip-path:path("M1 5V4a4 4 0 0 1 8 0v1q1 0 1 1v5q0 1-1 1H1q-1 0-1-1V6q0-1 1-1ZM3 5H7V4a2 2 0 0 0-4 0Z");
+}
+.density { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin-top:18px }
+.setting { display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:18px; border-bottom:1px solid #ffffff13; color:#dbe3ff; font-size:14px; font-weight:600 }
+.setting input { width:18px; height:18px; accent-color:#8b7cff; cursor:pointer }
+.setting select { font:inherit; color:var(--ink); border:1px solid #424f7c; background:#202a4c; padding:6px 10px; border-radius:8px }
+dialog.tutorial {
+  width:min(1026px,calc(100vw - 18px),calc((100dvh - 90px) * 5 / 3 + 26px));
+  max-height:calc(100dvh - 16px); padding:0 12px 12px; border-radius:19px;
+}
+.tutorial header { display:flex; align-items:center; height:56px; padding:0 42px 0 5px; gap:4px }
+.tutorial h2 { flex:1; font-size:19px; padding:0; letter-spacing:-.35px }
+dialog.tutorial .close { top:10px; right:12px }
+.tutorial .icon-btn { color:#d1d7f4 }
+.tutorial .icon-btn svg { width:19px; height:19px }
+.tour-player { position:relative; width:100%; aspect-ratio:5/3; border-radius:10px; overflow:hidden; background:#0d1229 }
+.tour-player img { display:block; width:100%; height:100%; object-fit:contain }
+.tour-player button { position:absolute; inset:0; width:100%; color:white; background:#070c2466 }
+.tour-player button svg { width:56px; height:56px; padding:16px; border-radius:50%; background:#6451d4; fill:currentColor; stroke:none }
+@media(max-width:520px), (max-height:480px) {
+  dialog.tutorial { padding:0 6px 6px; border-radius:14px; width:min(calc(100vw - 12px),calc((100dvh - 70px) * 5 / 3 + 14px)) }
+  .tutorial header { padding:0 37px 0 8px; height:44px }
+  .tutorial h2 { font-size:17px }
+  dialog.tutorial .close { right:6px; top:4px }
+}
+.win { text-align:center; background:radial-gradient(ellipse at 50% 0,#433978,transparent 65%),#141d3b }
+.win h2 { font-size:33px; letter-spacing:-1px; padding-right:0 }
+.win .eyebrow { color:#ffe491; margin-top:5px }
+.win-art { width:189px; height:100px; margin:0 auto 7px; display:block; filter:drop-shadow(0 5px 17px #ffc64d42) }
+.win .modal-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.win .modal-actions .primary { grid-column:1 / -1 }
+.win .modal-actions button { font-size:14px }

@@ -1,0 +1,165 @@
+@media(hover:hover) {
+  button:not(:disabled):hover { background-color:#323e64; color:white }
+  .modes [aria-pressed=true]:hover { filter:brightness(1.09) }
+  .primary:not(:disabled):hover { filter:brightness(1.07); transform:translateY(-1px); color:#221b35 }
+  #reset:hover,.hud:is(button):hover,#add:hover { background:#303b60; color:#fff; border-color:#67749d }
+  .level-pill:hover,.level-step:enabled:hover,.level-grid button:enabled:hover,.keys button:hover { background:#323d67; border-color:#736eb2 }
+  .visibility:not(:disabled):hover { color:var(--color); background-color:#ffffff0a }
+  .remove:not(:disabled):hover { color:#ffafbf; background:#ff708512 }
+}
+@media(max-height:690px) {
+  :root { --header:53px; --pad:15px }
+  .brief { padding:15px 0 }
+  .eq-heading { margin:12px 0 8px }
+  #title { font-size:22px; margin:9px 0 4px }
+  .foot { padding-top:5px }
+}
+@media(max-width:1040px) {
+  :root { --side:290px; --pad:15px }
+  .bar { padding:0 10px }
+  .modes button { padding:0 15px }
+  #pointer-readout { display:none }
+  .hud { border-radius:11px }
+  #score { top:14px; left:14px }
+  #coords { bottom:14px; left:14px }
+  .zoom { bottom:14px; right:14px }
+  #notice { bottom:70px }
+}
+@media(max-width:810px) {
+  .utilities { gap:4px }
+  #how { padding:0; width:36px; height:36px; border:0; background:none }
+  #how svg { width:21px; height:21px }
+  #how span,.mode-long { display:none }
+  .modes button { padding:0 13px }
+  .brand span { font-size:25px }
+}
+@media(max-width:760px) and (min-height:521px), (max-width:980px) and (orientation:portrait), (max-width:520px) {
+  :root { --header:58px; --pad:16px }
+  .bar { display:flex; justify-content:space-between; padding:0 13px; gap:6px }
+  .brand { gap:3px }
+  .brand>svg { width:31px; height:31px }
+  #menu { width:28px; height:31px }
+  .brand span { font-size:22px; letter-spacing:-1.2px }
+  .modes { border-radius:11px; padding:3px }
+  .modes button { height:31px; font-size:12px; padding:0 9px; gap:5px; border-radius:8px }
+  .modes svg { width:16px; height:16px }
+  .utilities { gap:2px }
+  #how,.utilities .icon-btn { width:30px; height:32px }
+  #how svg,.utilities .icon-btn svg { width:19px; height:19px }
+  .layout { display:flex; flex-direction:column-reverse }
+  .stage { flex:1 1 0 }
+  .panel { flex:0 0 min(345px,41dvh); border:0; border-top:1px solid #384366; box-shadow:0 -6px 26px #090d2026 }
+  .brief { border:0; display:flex; align-items:center; gap:10px; padding:13px 0 7px }
+  .brief .between { display:contents }
+  .level-pill { padding:0 8px; font-size:10px; height:28px; letter-spacing:.6px; gap:5px; flex:none }
+  .level-pill svg:first-child { display:none }
+  #title { min-width:0; overflow-wrap:anywhere; font-size:18px; margin:0; line-height:1.2; letter-spacing:-.5px }
+  #shuffle { order:3; margin-left:auto }
+  #goal,#tip,#sound,#fixtures { display:none }
+  .eq-heading { margin:0 0 5px }
+  .eq-heading h2 { font-size:15px }
+  .text-btn { font-size:12px }
+  .field-row { min-height:44px; padding:4px 6px }
+  .field-row textarea { font-size:16px }
+  .controls { margin:0 13px }
+  .knob { padding:6px 0 }
+  .knob input[type=number] { height:29px }
+  #math-panel { max-height:min(13dvh,106px) }
+  .keys button { height:34px }
+  #add { height:36px }
+  .scroll { padding-bottom:6px }
+  .foot { padding-top:8px; padding-bottom:calc(14px + env(safe-area-inset-bottom)); border-top:1px solid #25304d }
+  .play-actions { gap:10px }
+  .primary,#reset { height:45px; border-radius:12px }
+  #reset { width:48px }
+  #launch { font-size:17px }
+  .hud { height:34px; gap:6px; font-size:12px; border-radius:10px; padding:0 11px }
+  #score { top:10px; left:10px; font-size:14px; padding:0 10px }
+  #score b { font-size:15px }
+  #score svg { width:19px; height:19px }
+  #coords { left:10px; bottom:10px; height:34px; padding:0 10px; font-size:12px }
+  .zoom { right:10px; bottom:10px; padding:0 3px; gap:0 }
+  .zoom button { width:34px; height:30px }
+  #notice { bottom:51px; font-size:13px }
+  dialog { padding:22px 18px; border-radius:19px }
+  dialog .close { right:12px; top:12px }
+  .level-grid { gap:5px; grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .level-grid button { height:33px; font-size:14px }
+}
+@media(max-width:510px) {
+  .modes svg,#shuffle span { display:none }
+  #shuffle { width:30px; height:29px }
+  #shuffle svg { width:18px; height:18px }
+  .bar { padding-inline:6px }
+  .modes button { padding-inline:6px; font-size:11.5px }
+  .brand>svg { display:none }
+  #score { gap:5px }
+}
+@media(max-width:390px) {
+  .brand span { font-size:19px }
+  .brand>svg { display:none }
+  .bar { padding:0 7px }
+  .modes button { padding:0 6px }
+  .brief { gap:6px }
+  #title { font-size:16px }
+  .level-pill { font-size:9px; padding:0 6px }
+}
+@media(max-height:750px) and (max-width:610px) {
+  :root { --header:50px; --pad:13px }
+  .panel { flex-basis:min(296px,45dvh) }
+  .brief { padding:7px 0 3px }
+  .eq-heading { margin-bottom:3px }
+  .text-btn { padding-block:4px }
+  .foot { padding:6px var(--pad) calc(10px + env(safe-area-inset-bottom)) }
+}
+@media(max-height:620px) and (max-width:610px) {
+  .field-row { min-height:39px; padding-block:2px }
+  .knob { padding:4px 0 }
+  .keys button { height:30px }
+  .scroll { padding-bottom:2px }
+}
+@media(max-height:580px) and (min-width:521px) and (orientation:landscape) {
+  :root { --header:49px; --side:275px; --pad:14px }
+  .bar { padding:0 12px }
+  .modes { padding:2px }
+  .modes button { height:31px; font-size:12px; padding:0 10px }
+  .brand>svg { height:30px; width:32px }
+  .brand span { font-size:23px }
+  #tip,#goal,#coords span,#sound,#fixtures { display:none }
+  .brief { padding:10px 0 }
+  .level-pill { font-size:10px; height:28px; letter-spacing:.5px }
+  #title { font-size:22px }
+  .eq-heading { margin:7px 0 }
+  .eq-heading h2 { font-size:16px }
+  .field-row { padding:4px; min-height:42px }
+  .knob { padding:5px 0; gap:8px }
+  .keys { gap:4px }
+  .keys button { height:30px; font-size:12px }
+  .primary,#reset,#add { height:39px; font-size:15px }
+  .foot { padding-bottom:12px }
+  #score,.zoom,#coords { height:31px; font-size:12px; padding:0 9px }
+  #score { top:8px }
+  #score svg { width:17px; height:17px }
+  #score b { font-size:14px }
+  #coords,.zoom { bottom:8px }
+  .zoom { padding:0 2px }
+  .zoom button { height:28px; width:31px }
+  .scroll { padding-bottom:5px }
+}
+@media(max-height:410px) and (min-width:521px) {
+  :root { --header:46px }
+  .brief { padding-block:6px }
+  #title { margin:4px 0 0 }
+  .eq-heading { margin:4px 0 }
+  .text-btn { padding-block:4px }
+  #add { height:34px }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}
+
+@media(max-width:385px) {
+  .bar .brand span { display:none }
+  .bar .modes button { padding-inline:7px }
+  .win .modal-actions button { gap:4px; padding-inline:5px }
+}
