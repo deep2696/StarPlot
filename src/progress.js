@@ -1,13 +1,14 @@
 "use strict";
 function openProgress(notice) {
-  const storageKey='starplot.game.4', sizes=[3,5,7,9,12];
+  const storageKey='starplot.game.5', sizes=[3,5,7,9,12];
   const empty=()=>({index:0,size:5,sound:true,coords:false,animate:true,trails:true,scale:.84,wins:{},endlessWins:0,slots:{}});
   let persistent=true, storageTimer;
   function readGame() {
     try {
       let saved=JSON.parse(localStorage.getItem(storageKey));
       if (!saved) {
-        const previous=JSON.parse(localStorage.getItem('starplot.game.3')||localStorage.getItem('starplot.game.2')||localStorage.getItem('starplot.game.1'));
+        const previous=JSON.parse(localStorage.getItem('starplot.game.4')||localStorage.getItem('starplot.game.3')||
+          localStorage.getItem('starplot.game.2')||localStorage.getItem('starplot.game.1'));
         if (!previous) return empty();
         // Marble drafts belong to the old layouts. Leave them in their original save.
         saved=empty();

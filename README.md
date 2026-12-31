@@ -14,6 +14,8 @@ Draw a ramp with an equation. Cut it short to launch a marble across a gap, then
 | **Endless** | Play a fresh marble puzzle without unlocking campaign levels. Watch for fixed guides and striped bumpers. |
 | **Star Sweep** | Skip gravity. Draw curves through a constellation of 3, 5, 7, 9, or 12 stars, then sweep the graph. |
 
+Marble Run and Endless boards have **3–5 stars** on whole or half grid coordinates. If the stars are on both sides of the launch point, a short fixed guide splits the marbles for you. Build a track for each side, or find another way to reach them all.
+
 ## Build a track
 
 Turn on **Coordinates** to see where the stars are. Type in an equation row to plot immediately. Press **Enter** for another row, or paste several lines at once.

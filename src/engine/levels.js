@@ -52,63 +52,58 @@ const Campaign = (() => {
     return choices[Math.floor(rng()*choices.length)];
   }
 
-  function goodScatter(stars,spawn) {
-    const reach=Motion.radius+Motion.hitRadius, band=2*reach;
-    // Exclude free falls and reject layouts one star away from a straight line.
-    const away=p=>Math.abs(p.x-spawn.x), field=stars.filter(p=>away(p)>band);
-    if (field.length<stars.length-3) return false;
-    for (const p of field) {
-      if (field.filter(q=>Math.hypot(p.x-q.x,p.y-q.y)>3).length<2) return false;
-      if (fitsOneLine(field.filter(q=>q!==p),reach+.2)) return false;
+  function terrain(stars,spawn,split,rng) {
+    if (split) {
+      // Start both streams without requiring a perfectly centered first equation.
+      const {x,y}=spawn;
+      return [{fixed:'guide',points:[{x:x-.75,y:y-2.25},{x,y:y-1.5},{x:x+.75,y:y-2.25}]}];
     }
-    if (field.some(p=>p.x<spawn.x) && field.some(p=>p.x>spawn.x)) return true;
-    return field.some(p=>field.some(q=>away(q)>away(p)+band && q.y>p.y+band));
-  }
-
-  function terrain(stars,spawn,bounds,rng) {
-    const fixtures=[];
-    for (const fixed of ['guide','bumper']) {
-      if (rng()>.4) continue;
-      for (let i=0;i<24;i++) {
-        const dx=1+Math.floor(rng()*3)/4, dy=(rng()<.5?-1:1)*(.25+Math.floor(rng()*3)/4);
-        const x=Math.round((bounds.l+dx+rng()*(bounds.r-bounds.l-2*dx))*4)/4;
-        const y=Math.round((bounds.b+1+rng()*(bounds.t-bounds.b-2))*4)/4;
-        if (Math.abs(x-spawn.x)<dx+.75) continue;
-        const a={x:x-dx,y:y-dy}, b={x:x+dx,y:y+dy};
-        if (stars.some(p=>Motion.distance(p,a,b)<.8)) continue;
-        if (fixtures.some(f=>f.points.some(p=>Math.hypot(p.x-x,p.y-y)<dx+1.6))) continue;
-        fixtures.push({fixed,points:[a,b]});
-        break;
-      }
+    if (rng()>.2) return [];
+    const xs=stars.map(p=>p.x), left=Math.min(...xs), right=Math.max(...xs);
+    for (let i=0;i<12;i++) {
+      const x=left+1+Math.floor(rng()*(right-left-2)*2)/2;
+      const y=Math.floor(rng()*16)/2-4, dy=rng()<.5 ? -.5 : .5;
+      const a={x:x-1,y:y-dy}, b={x:x+1,y:y+dy};
+      if (stars.some(p=>Motion.distance(p,a,b)<1.5)) continue;
+      return [{fixed:rng()<.65 ? 'guide' : 'bumper',points:[a,b]}];
     }
-    return fixtures;
+    return [];
   }
 
   function build(index,seed,spawn=spawnPoint(index,seed)) {
     const rng=random(seed^Math.imul(index+1,0x9e3779b1));
-    const count=10+Math.floor(rng()*3);
-    const side=region(spawn.x);
-    const bounds={
-      l:side<0 ? spawn.x+.75 : -9+Math.floor(rng()*9)/4,
-      r:side>0 ? spawn.x-.75 : 9-Math.floor(rng()*9)/4,
-      b:-5.5+Math.floor(rng()*6)/4,
-      t:Math.min(4.5,spawn.y-1.25)
-    };
-    // Pick the stars first; the player decides how to connect them.
-    for (let attempt=0;attempt<24;attempt++) {
-      const stars=[], spacing=1.15+rng()*.6, unit=rng()<.4 ? 2 : 4;
-      const draw=(lo,hi)=>{
-        const min=Math.ceil(lo*unit), max=Math.floor(hi*unit);
-        return (min+Math.floor(rng()*(max-min+1)))/unit;
-      };
-      for (let i=0;i<350 && stars.length<count;i++) {
-        const x=draw(bounds.l,bounds.r), y=draw(bounds.b,bounds.t);
-        if (Math.abs(x-spawn.x)>10 && spawn.y-y<2.5) continue;
-        if (stars.some(p=>Math.hypot(p.x-x,p.y-y)<spacing)) continue;
+    const split=region(spawn.x)===0 && rng()<.45;
+    const side=-Math.sign(spawn.x) || (rng()<.5 ? -1 : 1);
+    const edge=9, spacing=2;
+    const capacity=Math.floor((edge+Math.abs(spawn.x))/spacing);
+    const perSide=split ? 2 : Math.min(capacity,3+Math.floor(rng()*3));
+    const draw=(lo,hi)=>lo+Math.floor(rng()*(2*(hi-lo)+1))/2;
+
+    function place(stars,direction) {
+      let {x,y}=spawn, lowest=y;
+      for (let i=0;i<perSide;i++) {
+        const room=edge-direction*x-spacing*(perSide-i-1);
+        // Keep the first stars out of the splitter's unassisted flight path.
+        const minGap=split && i===0 ? 2.5 : spacing;
+        const gap=draw(minGap,Math.min(room,i===0 ? 3 : 3.5));
+        x+=direction*gap;
+        if (i===0) y-=draw(gap+.5,4);
+        else if (i===1) y-=draw(1,2);
+        else {
+          // A marble leaving an uphill rail needs room to come back down.
+          const drop=y>lowest ? .5 : 1.5;
+          y=draw(Math.max(-5,y-drop),lowest+1);
+        }
+        lowest=Math.min(lowest,y);
         stars.push({x,y});
       }
-      if (stars.length!==count || !goodScatter(stars,spawn)) continue;
-      return {name:levels[index].name,spawn,stars,fixtures:terrain(stars,spawn,bounds,rng)};
+    }
+    for (let attempt=0;attempt<64;attempt++) {
+      const stars=[];
+      place(stars,side);
+      if (split) place(stars,-side);
+      if (fitsOneLine(stars,Motion.hitRadius+.05)) continue;
+      return {name:levels[index].name,spawn,stars,fixtures:terrain(stars,spawn,split,rng)};
     }
     const error=new Error('Could not place the stars.');
     error.name='LayoutError';

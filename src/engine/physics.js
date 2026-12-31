@@ -1,7 +1,7 @@
 "use strict";
 const Motion = (() => {
   const radius=.16, starRadius=.185, releaseSpeed=14, gravity=9.8;
-  const hitRadius=radius+starRadius-.015, sweepRadius=starRadius+.035;
+  const hitRadius=radius+starRadius+.1, sweepRadius=starRadius+.035;
   const box={l:-14,r:14,b:-10,t:10}, dt=1/240, stride=4, frameTime=dt*stride;
   const count=20, cadence=40, interval=cadence*dt, celebration=1.35;
   const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
